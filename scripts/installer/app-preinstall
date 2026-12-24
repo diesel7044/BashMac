@@ -1,0 +1,11 @@
+#!/bin/sh
+# Remembers whether Santa was on this Mac before BashMac brought it. Only a Santa
+# that BashMac brought is removed together with BashMac.
+JOB="${3%/}/Library/LaunchDaemons/io.bashmac.santa.plist"
+if [ -f "$JOB" ]; then
+  MODE=$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:2" "$JOB" 2>/dev/null)
+elif [ -d "${3%/}/Applications/Santa.app" ]; then MODE=keep
+else MODE=remove
+fi
+echo "${MODE:-keep}" > /private/var/run/io.bashmac.santa.mode
+exit 0

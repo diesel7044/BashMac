@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>BashMac VERSION</title>
+  <options customize="never" require-scripts="true" hostArchitectures="arm64,x86_64"/>
+  <domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
+  <allowed-os-versions><os-version min="14.0"/></allowed-os-versions>
+  <welcome file="welcome.txt" mime-type="text/plain"/>
+  <choices-outline><line choice="default"/></choices-outline>
+  <choice id="default">
+    <pkg-ref id="io.bashmac.app.pkg"/>
+    <pkg-ref id="com.northpolesec.santa"/>
+    <pkg-ref id="io.bashmac.santa.pkg"/>
+  </choice>
+  <pkg-ref id="io.bashmac.app.pkg" version="VERSION">app.pkg</pkg-ref>
+  <pkg-ref id="com.northpolesec.santa">santa.pkg</pkg-ref>
+  <pkg-ref id="io.bashmac.santa.pkg" version="VERSION">helper.pkg</pkg-ref>
+</installer-gui-script>

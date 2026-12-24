@@ -1,0 +1,3 @@
+# Build output stays inside the project, in tmp/, which iCloud leaves out of sync.
+[build]
+target-dir = "tmp/target"

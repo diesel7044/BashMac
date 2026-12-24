@@ -1,0 +1,23 @@
+[package]
+name = "bashmac"
+version = "0.8.4"
+edition = "2021"
+description = "Checks and translates shell commands on a Mac: wrong ones are refused before they run"
+publish = false
+
+[features]
+default = []
+reviewed-admin-lab = []
+
+[workspace]
+
+[lib]
+name = "bashmac_native"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bashmac"
+path = "src/main.rs"
+
+[profile.release]
+strip = true

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs as root after BashMac.app is in Applications. The app does everything
+# itself, as the person at the screen: it adds itself to Login Items.
+APP="${3%/}/Applications/BashMac.app"
+NAME=$(/usr/bin/stat -f %Su /dev/console)
+case "$NAME" in
+  ""|root|loginwindow|_mbsetupuser) exit 0 ;; # no one is there; opening the app does the same
+esac
+ID=$(/usr/bin/id -u "$NAME") || exit 0
+as_user() { /bin/launchctl asuser "$ID" /usr/bin/sudo -u "$NAME" -H "$@"; }
+# As with an app dragged in from a disk image: no password to move it to the Trash.
+/usr/sbin/chown -R "$NAME:staff" "$APP"
+# A window of the earlier version cannot see the new one and would say Off.
+/usr/bin/pkill -U "$ID" -f '^/Applications/BashMac.app/Contents/MacOS/BashMac$'
+as_user "$APP/Contents/MacOS/BashMac" start
+exit 0

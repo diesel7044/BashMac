@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs as root, last: starts the helper that keeps our rules in Santa, then opens the
+# window, which leads through the two permissions that macOS wants for Santa.
+JOB=/Library/LaunchDaemons/io.bashmac.santa.plist
+MODE=$(/bin/cat /private/var/run/io.bashmac.santa.mode 2>/dev/null)
+/bin/rm -f /private/var/run/io.bashmac.santa.mode
+[ "$MODE" != remove ] || /usr/libexec/PlistBuddy -c "Set :ProgramArguments:2 remove" "$JOB"
+/bin/launchctl bootout system/io.bashmac.santa 2>/dev/null
+n=0
+until /bin/launchctl bootstrap system "$JOB" 2>/dev/null; do
+  n=$((n + 1)); [ "$n" -lt 10 ] || break
+  /bin/sleep 1
+done
+NAME=$(/usr/bin/stat -f %Su /dev/console)
+case "$NAME" in
+  ""|root|loginwindow|_mbsetupuser) exit 0 ;;
+esac
+/bin/launchctl asuser "$(/usr/bin/id -u "$NAME")" /usr/bin/sudo -u "$NAME" -H /usr/bin/open /Applications/BashMac.app
+exit 0

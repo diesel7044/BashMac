@@ -1,0 +1,26 @@
+{"rules": [
+  {
+    "rule_type": "SIGNINGID",
+    "identifier": "platform:com.apple.brctl",
+    "policy": "CEL",
+    "cel_expr": "args.exists(a, a in ['status', 'dump', 'diagnose', 'monitor']) ? SILENT_GUI_BLOCKLIST : ALLOWLIST",
+    "custom_msg": "This command locks iCloud sync. Is a file local: ls -lO FILE. Get it: brctl download FILE.",
+    "comment": "BashMac: brctl status/dump/diagnose/monitor lock the iCloud database"
+  },
+  {
+    "rule_type": "SIGNINGID",
+    "identifier": "platform:com.apple.fileproviderctl",
+    "policy": "CEL",
+    "cel_expr": "args.exists(a, a in ['dump', 'diagnose', 'check', 'repair']) ? SILENT_GUI_BLOCKLIST : ALLOWLIST",
+    "custom_msg": "This command locks iCloud sync. Is a file local: ls -lO FILE. Get it: brctl download FILE.",
+    "comment": "BashMac: heavy fileproviderctl commands stall the file provider"
+  },
+  {
+    "rule_type": "SIGNINGID",
+    "identifier": "platform:com.apple.sqlite3",
+    "policy": "CEL",
+    "cel_expr": "cwd.matches('(?i)/Application Support/(CloudDocs|FileProvider)') || args.exists(a, a.matches('(?i)Application( |%20)Support/(CloudDocs|FileProvider)')) ? SILENT_GUI_BLOCKLIST : ALLOWLIST",
+    "custom_msg": "This is the live iCloud database. Query a clone made with cp -c instead.",
+    "comment": "BashMac: opening the live database crashes iCloud sync"
+  }
+]}

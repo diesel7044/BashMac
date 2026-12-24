@@ -1,0 +1,8 @@
+# Example only. Does not authorize or enroll a real destination.
+format=1
+host=example.invalid
+port=22
+user=example
+os=Linux
+known_hosts=/absolute/local/approved-linux.known_hosts
+identity_file=/absolute/local/approved-ssh-identity.pub

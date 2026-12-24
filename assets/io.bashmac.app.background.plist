@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- macOS 27 ties a background item to the exact program it names. Named here is the
+     shell of macOS, which hands over to BashMac: after an update the new BashMac starts,
+     and macOS neither refuses it nor reports a crash. -->
+<dict>
+  <key>Label</key><string>io.bashmac.app.background</string>
+  <key>AssociatedBundleIdentifiers</key><string>io.bashmac.app</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string><string>-c</string>
+    <string>[ -x "$0" ] || exit 0; exec "$0" agent</string>
+    <string>/Applications/BashMac.app/Contents/MacOS/BashMac</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key>
+  <dict><key>SuccessfulExit</key><false/></dict>
+  <key>ProcessType</key><string>Interactive</string>
+</dict>
+</plist>

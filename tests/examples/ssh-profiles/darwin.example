@@ -1,0 +1,12 @@
+# Example only. Replace the sample paths, owner and placeholder digest
+# with independently verified enrollment data for an authorized Mac.
+format=1
+host=example.invalid
+port=22
+user=example
+os=Darwin
+known_hosts=/absolute/local/approved-mac.known_hosts
+identity_file=/absolute/local/approved-ssh-identity.pub
+guard_root=/Users/example/BashMac-Protected
+guard_version=0.5.0-alpha.1
+guard_sha256=REPLACE_WITH_INDEPENDENTLY_APPROVED_BINARY_SHA256

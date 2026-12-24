@@ -1,0 +1,8 @@
+BashMac checks commands from Terminal, SSH and agents. Linux commands are translated for the Mac; wrong ones are refused, also those that lock iCloud.
+
+It brings Santa, a free program by North Pole Security, which refuses the commands that lock iCloud for all other programs too. Everything else runs as before.
+
+After the installation the BashMac window shows two switches that macOS wants for Santa, one after the other.
+
+Switch it off: System Settings > General > Login Items & Extensions.
+Remove it: move BashMac from Applications to the Trash. Santa goes with it; macOS asks for your password.
