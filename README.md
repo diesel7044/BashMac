@@ -159,3 +159,7 @@ Further reading: [How it works](docs/HOW-IT-WORKS.md) -
 [Command line](docs/COMMAND-LINE.md) -
 [Verification](docs/TESTING.md) -
 [Changelog](CHANGELOG.md)
+
+## Contact
+
+mike@tolok.us
